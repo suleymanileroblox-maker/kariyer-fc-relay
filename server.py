@@ -9,9 +9,12 @@ rooms = {}  # code -> {"host": ws, "guest": ws | None}
 
 
 def health_check(connection, request):
-    if request.path in ("/", "/health", "/ping"):
+    if request.headers.get("Upgrade", "").lower() == "websocket":
+        return None
+    if request.path in ("/health", "/ping"):
         return connection.respond(HTTPStatus.OK, "Kariyer FC Relay OK\n")
     return None
+
 
 
 async def safe_send(ws, payload: str):
