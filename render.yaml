@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: kariyer-fc-relay
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
